@@ -7,7 +7,6 @@
 [![Play Live](https://img.shields.io/badge/Play%20Live-GitHub%20Pages-1e8f9e?style=for-the-badge&logo=githubpages&logoColor=white)](https://akhmedov408.github.io/amir-temur-chess/)
 [![Deploy Status](https://img.shields.io/github/actions/workflow/status/akhmedov408/amir-temur-chess/deploy.yml?branch=main&style=for-the-badge&label=Deploy)](https://github.com/akhmedov408/amir-temur-chess/actions)
 [![AKH Product](https://img.shields.io/badge/AKH-Mahsuloti-cfa54a?style=for-the-badge)](https://github.com/akhmedov408/amir-temur-chess)
-[![Inspired by Wizard Chess](https://img.shields.io/badge/Inspired%20by-Wizard%20Chess-153562?style=for-the-badge)](#wizard-chess-ilhomi-va-akh-konsepsiyasi)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2a9d8f?style=for-the-badge)](LICENSE)
 
 [![Languages](https://img.shields.io/badge/Languages-UZ%20%E2%80%A2%20RU%20%E2%80%A2%20EN-0f284c?style=flat-square)](https://akhmedov408.github.io/amir-temur-chess/)
@@ -23,9 +22,9 @@
 
 ---
 
-> **EN:** **Amir Temur Chess (*Grand Shatranj* / *Shatranji Kabir*)** is an **AKH Product** inspired by **Wizard Chess**, reimagining living warrior statues, close-up melee weapon duels, and stone-shatter physics inside a XIV-century Samarkand Timurid courtyard—paired with a Chess.com-style 2D board, 3 languages (**UZ / RU / EN**), and serverless online P2P play.
+> **EN:** **Amir Temur Chess (*Grand Shatranj* / *Shatranji Kabir*)** is an **AKH Product** featuring living warrior statues, close-up melee weapon duels, and stone-shatter physics inside a XIV-century Samarkand Timurid courtyard—paired with a Chess.com-style 2D board, 3 languages (**UZ / RU / EN**), and serverless online P2P play.
 >
-> **RU:** **Шахматы Амира Темура (*Шатранджи Кабир*)** — **продукт AKH**, созданный под вдохновением от **Wizard Chess**. Живые воины-статуи, поединки на оружии и атмосфера самаркандского дворца XIV века объединены с современной 2D-доской в стиле Chess.com, 3 языками (**UZ / RU / EN**) и онлайн-игрой без сервера.
+> **RU:** **Шахматы Амира Темура (*Шатранджи Кабир*)** — **продукт AKH**. Живые воины-статуи, поединки на оружии и атмосфера самаркандского дворца XIV века объединены с современной 2D-доской в стиле Chess.com, 3 языками (**UZ / RU / EN**) и онлайн-игрой без сервера.
 
 ---
 
@@ -39,11 +38,11 @@
 
 ---
 
-## Wizard Chess Ilhomi va AKH Konsepsiyasi
+## AKH Konsepsiyasi va Samarqand Saroyi
 
-Ushbu o‘yin **AKH** tomonidan mashhur **Wizard Chess** (*Sehrgarlar shaxmati*) g‘oyasidan ilhomlanib yaratildi:
-- **Wizard Chess** dan olingan asosiy ruh: jonli harakatlanuvchi tosh/bronza askar haykallari, yaqin planda qilich va gurz bilan urish sahnalari, zarba paytida toshlarning parchalanish fizikasi hamda mash’alalar bilan yoritilgan salobatli saroy muhiti.
-- **AKH ijodiy talqini:** Yevropa gotika sobori o‘rniga **XIV asr Samarqand Timuriy me’morchiligi** — Go‘ri Amir uslubidagi qovurg‘ali firuza gumbazlar, *muqarnas* kapitelli o‘yma marmar ustunlar, *panjara* darchalar, osilgan *qandillar*, tabiiy hajmli GLSL mangal olovlari va **100% tarixiy Shatranji Kabir (112 katak)** qoidalari barpo etildi.
+Ushbu o‘yin **AKH** tomonidan XIV asr Samarqand ruhi va jonli 3D jangovar shaxmat tajribasini birlashtirish maqsadida yaratildi:
+- **Jonli 3D jangovar sahnalar:** harakatlanuvchi tosh/bronza askar haykallari, yaqin planda qilich va gurz bilan urish sahnalari, zarba paytida toshlarning parchalanish fizikasi hamda mash’alalar bilan yoritilgan salobatli saroy muhiti.
+- **Samarqand Timuriy me’morchiligi:** Go‘ri Amir uslubidagi qovurg‘ali firuza gumbazlar, *muqarnas* kapitelli o‘yma marmar ustunlar, *panjara* darchalar, osilgan *qandillar*, tabiiy hajmli GLSL mangal olovlari va **100% tarixiy Shatranji Kabir (112 katak)** qoidalari.
 
 ---
 
@@ -130,6 +129,6 @@ Hissa qo‘shish tartibi: [CONTRIBUTING.md](CONTRIBUTING.md) • Litsenziya: [MI
 
 <div align="center">
 
-**✦ AKH mahsuloti • Inspired by Wizard Chess • Samarqand XIV asr ✦**
+**✦ AKH mahsuloti • Shatranji Kabir • Samarqand XIV asr ✦**
 
 </div>
