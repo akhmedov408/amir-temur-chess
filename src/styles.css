@@ -2132,3 +2132,106 @@ body.cinematic-ui-hidden #arena-panel {
     font-size: 0.48rem;
   }
 }
+
+/* =========================================================================
+   AKH Brand Crest, History Modal Tabs & Footer Credit
+   ========================================================================= */
+.akh-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #0e1826;
+  background: linear-gradient(135deg, #f6dc8a 0%, #cfa142 100%);
+  box-shadow: 0 0 10px rgba(216, 177, 82, 0.35);
+  flex-shrink: 0;
+}
+
+.rules-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.rules-tab-btn {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.rules-tab-btn:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  color: var(--gold-bright);
+}
+
+.rules-tab-btn.active {
+  background: linear-gradient(135deg, rgba(207, 165, 74, 0.28), rgba(24, 169, 153, 0.22));
+  border-color: var(--gold);
+  color: #fff4cf;
+}
+
+.rules-history-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rules-history-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: rgba(15, 32, 54, 0.55);
+  border: 1px solid rgba(212, 175, 55, 0.26);
+}
+
+.rules-history-card.highlight {
+  background: linear-gradient(135deg, rgba(24, 140, 153, 0.20), rgba(207, 165, 74, 0.14));
+  border-color: rgba(45, 212, 191, 0.48);
+}
+
+.rules-history-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--gold);
+  min-width: 28px;
+  padding-top: 2px;
+  letter-spacing: 0.06em;
+}
+
+.rules-history-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+}
+
+.rules-history-body {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #dbe6ef;
+}
+
+.rules-footer-credit {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8ee8df;
+}

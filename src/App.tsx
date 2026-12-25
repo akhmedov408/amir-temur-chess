@@ -12,6 +12,7 @@ export default function App() {
   const initializedRef = useRef(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [rulesTab, setRulesTab] = useState<'rules' | 'history'>('rules');
   const [arenaOpen, setArenaOpen] = useState(false);
   const [lang, setLang] = useState<Lang>(() => getSavedLang());
   const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d');
@@ -93,6 +94,7 @@ export default function App() {
       <div id="hud-top">
         <div className="hud-group" id="hud-left">
           <div className="brand-pill">
+            <span className="akh-badge" title={t(lang, 'akhBadge')}>AKH</span>
             <span className="brand-title">{t(lang, 'brandTitle')}</span>
             <span className="mode-badge brand-sub">{t(lang, 'brandSub')}</span>
           </div>
@@ -334,38 +336,81 @@ export default function App() {
               </button>
             </div>
 
-            <div className="rules-specials">
-              <div className="rules-special-card">
-                <strong>{t(lang, 'ruleCitadelTitle')}</strong>
-                <span>{t(lang, 'ruleCitadelDesc')}</span>
-              </div>
-              <div className="rules-special-card">
-                <strong>{t(lang, 'ruleStaleTitle')}</strong>
-                <span>{t(lang, 'ruleStaleDesc')}</span>
-              </div>
-              <div className="rules-special-card">
-                <strong>{t(lang, 'ruleSwapTitle')}</strong>
-                <span>{t(lang, 'ruleSwapDesc')}</span>
-              </div>
-              <div className="rules-special-card">
-                <strong>{t(lang, 'rulePromoTitle')}</strong>
-                <span>{t(lang, 'rulePromoDesc')}</span>
-              </div>
+            <div className="rules-tabs" role="tablist">
+              <button
+                type="button"
+                id="btn-rules-tab-rules"
+                role="tab"
+                aria-selected={rulesTab === 'rules'}
+                className={`rules-tab-btn ${rulesTab === 'rules' ? 'active' : ''}`}
+                onClick={() => setRulesTab('rules')}
+              >
+                {t(lang, 'tabRules')}
+              </button>
+              <button
+                type="button"
+                id="btn-rules-tab-history"
+                role="tab"
+                aria-selected={rulesTab === 'history'}
+                className={`rules-tab-btn ${rulesTab === 'history' ? 'active' : ''}`}
+                onClick={() => setRulesTab('history')}
+              >
+                {t(lang, 'tabHistory')}
+              </button>
             </div>
 
-            <div className="rules-grid">
-              {rulesPieces.map((item) => (
-                <div className="rules-piece-row" key={item.id}>
-                  <span
-                    className="rules-swatch"
-                    style={{ background: item.color, boxShadow: `0 0 8px ${item.color}80` }}
-                  />
-                  <div>
-                    <div className="rules-piece-name">{item.name}</div>
-                    <div className="rules-piece-desc">{item.desc}</div>
+            {rulesTab === 'rules' ? (
+              <>
+                <div className="rules-specials">
+                  <div className="rules-special-card">
+                    <strong>{t(lang, 'ruleCitadelTitle')}</strong>
+                    <span>{t(lang, 'ruleCitadelDesc')}</span>
+                  </div>
+                  <div className="rules-special-card">
+                    <strong>{t(lang, 'ruleStaleTitle')}</strong>
+                    <span>{t(lang, 'ruleStaleDesc')}</span>
+                  </div>
+                  <div className="rules-special-card">
+                    <strong>{t(lang, 'ruleSwapTitle')}</strong>
+                    <span>{t(lang, 'ruleSwapDesc')}</span>
+                  </div>
+                  <div className="rules-special-card">
+                    <strong>{t(lang, 'rulePromoTitle')}</strong>
+                    <span>{t(lang, 'rulePromoDesc')}</span>
                   </div>
                 </div>
-              ))}
+
+                <div className="rules-grid">
+                  {rulesPieces.map((item) => (
+                    <div className="rules-piece-row" key={item.id}>
+                      <span
+                        className="rules-swatch"
+                        style={{ background: item.color, boxShadow: `0 0 8px ${item.color}80` }}
+                      />
+                      <div>
+                        <div className="rules-piece-name">{item.name}</div>
+                        <div className="rules-piece-desc">{item.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="rules-history-grid">
+                {(['1', '2', '3', '4'] as const).map((n) => (
+                  <div className={`rules-history-card ${n === '4' ? 'highlight' : ''}`} key={n}>
+                    <div className="rules-history-num">0{n}</div>
+                    <div>
+                      <h3 className="rules-history-title">{t(lang, `hist${n}Title`)}</h3>
+                      <p className="rules-history-body">{t(lang, `hist${n}Body`)}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="rules-footer-credit">
+              ✦ {t(lang, 'rulesFooterCredit')} ✦
             </div>
           </div>
         </div>

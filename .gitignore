@@ -3,10 +3,15 @@ node_modules/
 dist/
 dist-ssr/
 
-# Local environment & logs
+# Local environment, secrets & logs
 .env
 .env.local
-.env.*.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret*
+secrets/
 *.log
 npm-debug.log*
 
