@@ -64,7 +64,7 @@ function fmtClock(sec: number): string {
 }
 
 function getApi() {
-  return (window as unknown as { wizardChess?: Record<string, (...args: unknown[]) => unknown> }).wizardChess;
+  return (window as unknown as { amirTemurChess?: Record<string, (...args: unknown[]) => unknown> }).amirTemurChess;
 }
 
 export default function ArenaPanel({

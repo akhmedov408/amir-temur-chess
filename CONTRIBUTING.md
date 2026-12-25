@@ -27,7 +27,7 @@ src/
 ├── tamerlaneRules.js       # Pure 10×11 + 2 Citadels game rules engine
 ├── tamerlanePieces.js      # 12 custom-sculpted 3D Timurid warrior pieces
 ├── samarkandPalace.js      # Samarkand palace, GLSL fire, lanterns & Zarhal rim
-├── wizardChessEngine.js    # Three.js renderer, camera, AI & move choreography
+├── amirTemurEngine.js      # Three.js renderer, camera, AI & move choreography
 ├── arenaOnline.js          # Serverless BroadcastChannel + PeerJS P2P client
 ├── chessAudio.js           # Synthesized Web Audio chess sound effects
 └── styles.css              # Samarkand navy/gold/turquoise UI styling

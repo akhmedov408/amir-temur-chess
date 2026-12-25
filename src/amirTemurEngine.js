@@ -58,7 +58,7 @@ import {
 const THREE = THREE_NS;
 const SkeletonUtils = { clone: cloneSkeleton };
 
-export function initWizardChess() {
+export function initAmirTemurChess() {
     // =========================================================================
     // Constants & Board Coordinates (Amir Temur Shaxmati: 10x11 + 2 Qal'a)
     // =========================================================================
@@ -445,8 +445,8 @@ export function initWizardChess() {
         const dEnd = Math.hypot(x1 - p.x, z1 - p.z);
 
         if (dSeg < p.r || dEnd < p.r) {
-          if (typeof window.__wizardChessTelemetry === 'object' && window.__wizardChessTelemetry && p.isColumn) {
-            window.__wizardChessTelemetry.columnDeflections = (window.__wizardChessTelemetry.columnDeflections || 0) + 1;
+          if (typeof window.__amirTemurTelemetry === 'object' && window.__amirTemurTelemetry && p.isColumn) {
+            window.__amirTemurTelemetry.columnDeflections = (window.__amirTemurTelemetry.columnDeflections || 0) + 1;
           }
 
           if (isContinuousStep) {
@@ -584,19 +584,19 @@ export function initWizardChess() {
       clampPointToCathedralRoom(curPos, false);
 
       // Update minimum column clearance telemetry across all 12 freestanding columns
-      if (typeof window.__wizardChessTelemetry === 'object' && window.__wizardChessTelemetry) {
+      if (typeof window.__amirTemurTelemetry === 'object' && window.__amirTemurTelemetry) {
         let minClear = Infinity;
         for (const p of CATHEDRAL_SOLID_PILLARS) {
           if (!p.isColumn) continue;
           const d = Math.hypot(curPos.x - p.x, curPos.z - p.z);
           if (d < minClear) minClear = d;
         }
-        window.__wizardChessTelemetry.lastColumnClearance = Number(minClear.toFixed(3));
+        window.__amirTemurTelemetry.lastColumnClearance = Number(minClear.toFixed(3));
         if (
-          window.__wizardChessTelemetry.minColumnClearance === undefined ||
-          minClear < window.__wizardChessTelemetry.minColumnClearance
+          window.__amirTemurTelemetry.minColumnClearance === undefined ||
+          minClear < window.__amirTemurTelemetry.minColumnClearance
         ) {
-          window.__wizardChessTelemetry.minColumnClearance = Number(minClear.toFixed(3));
+          window.__amirTemurTelemetry.minColumnClearance = Number(minClear.toFixed(3));
         }
       }
     }
@@ -1415,7 +1415,7 @@ export function initWizardChess() {
 
     // Multiplayer State
     let roomCode = null;
-    let playerToken = localStorage.getItem('wizard_chess_token') || '';
+    let playerToken = localStorage.getItem('amir_temur_chess_token') || '';
     let roomEventSource = null;
     let roomPollTimer = null;
     let appliedMoveSeq = 0;
@@ -1430,7 +1430,7 @@ export function initWizardChess() {
       minColumnClearance: Infinity,
       lastColumnClearance: Infinity
     };
-    window.__wizardChessTelemetry = cameraTelemetry;
+    window.__amirTemurTelemetry = cameraTelemetry;
 
     let activeCamTransition = null; // { startPos, endPos, startTarget, endTarget, elapsed, duration }
 
@@ -3955,7 +3955,7 @@ export function initWizardChess() {
     let staticBroadcastChannel = null;
     try {
       if (typeof BroadcastChannel !== 'undefined') {
-        staticBroadcastChannel = new BroadcastChannel('wizard_chess_mp_channel');
+        staticBroadcastChannel = new BroadcastChannel('amir_temur_mp_channel');
         staticBroadcastChannel.onmessage = (ev) => {
           const msg = ev.data;
           if (msg && msg.type === 'room_state' && msg.room && msg.room.code === roomCode) {
@@ -3966,7 +3966,7 @@ export function initWizardChess() {
     } catch (e) {}
 
     window.addEventListener('storage', (ev) => {
-      if (ev.key === `wizard_chess_room_${roomCode}` && ev.newValue) {
+      if (ev.key === `amir_temur_room_${roomCode}` && ev.newValue) {
         try {
           applyRemoteRoomState(JSON.parse(ev.newValue));
         } catch (e) {}
@@ -3975,7 +3975,7 @@ export function initWizardChess() {
 
     function getStaticRoom(code) {
       try {
-        const raw = localStorage.getItem(`wizard_chess_room_${code}`);
+        const raw = localStorage.getItem(`amir_temur_room_${code}`);
         return raw ? JSON.parse(raw) : null;
       } catch (e) {
         return null;
@@ -3984,7 +3984,7 @@ export function initWizardChess() {
 
     function saveAndBroadcastStaticRoom(room) {
       try {
-        localStorage.setItem(`wizard_chess_room_${room.code}`, JSON.stringify(room));
+        localStorage.setItem(`amir_temur_room_${room.code}`, JSON.stringify(room));
       } catch (e) {}
       try {
         if (staticBroadcastChannel) {
@@ -3997,7 +3997,7 @@ export function initWizardChess() {
       if (!playerToken) {
         playerToken = 'tok_' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
         try {
-          localStorage.setItem('wizard_chess_token', playerToken);
+          localStorage.setItem('amir_temur_chess_token', playerToken);
         } catch (e) {}
       }
       return playerToken;
@@ -4181,7 +4181,7 @@ export function initWizardChess() {
 
       playerToken = data.playerToken;
       try {
-        localStorage.setItem('wizard_chess_token', playerToken);
+        localStorage.setItem('amir_temur_chess_token', playerToken);
       } catch (e) {}
       scriptedGameActive = false;
       gameMode = 'multi';
@@ -4249,7 +4249,7 @@ export function initWizardChess() {
 
       playerToken = data.playerToken;
       try {
-        localStorage.setItem('wizard_chess_token', playerToken);
+        localStorage.setItem('amir_temur_chess_token', playerToken);
       } catch (e) {}
       scriptedGameActive = false;
       gameMode = 'multi';
@@ -4541,7 +4541,7 @@ export function initWizardChess() {
     // =========================================================================
     // Programmatic API for Automated Verification & Camera Inspection
     // =========================================================================
-    window.wizardChess = {
+    window.amirTemurChess = {
       setCameraPreset,
       setCameraPose,
       setCameraLook: setCameraPose,
@@ -4861,7 +4861,7 @@ export function initWizardChess() {
 
           ctx.fillStyle = '#d4af37';
           ctx.font = 'bold 13px Inter, sans-serif';
-          ctx.fillText('WIZARD CHESS', 30, 42);
+          ctx.fillText('AMIR TEMUR', 30, 42);
 
           const turnStr = document.getElementById('turn-text')?.textContent || '';
           const modeStr = document.getElementById('mode-badge')?.textContent || '';
@@ -4917,7 +4917,7 @@ export function initWizardChess() {
       }
     };
 
-    window.wizardChess.stepBy = (seconds, steps = 24) => {
+    window.amirTemurChess.stepBy = (seconds, steps = 24) => {
       const subDt = seconds / steps;
       for (let i = 0; i < steps; i++) {
         stepScene(subDt, false);
@@ -5162,7 +5162,7 @@ export function initWizardChess() {
     }
 
     let manualStepMode = false;
-    window.wizardChess.setManualStepMode = (v) => {
+    window.amirTemurChess.setManualStepMode = (v) => {
       manualStepMode = Boolean(v);
     };
 
@@ -5192,7 +5192,7 @@ export function initWizardChess() {
       }
       resetChessBoard(true, true);
       if (navigator.webdriver) {
-        window.wizardChess.stepBy(0.9, 15);
+        window.amirTemurChess.stepBy(0.9, 15);
       } else {
         animate();
       }

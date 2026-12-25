@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { initWizardChess } from './wizardChessEngine.js';
+import { initAmirTemurChess } from './amirTemurEngine.js';
 import ArenaPanel from './ArenaPanel';
 import Board2D from './Board2D';
 import { Lang, getRulesPieces, getSavedLang, saveLang, t } from './i18n.ts';
 
 function getApi() {
-  return (window as unknown as { wizardChess?: Record<string, (...args: unknown[]) => unknown> }).wizardChess;
+  return (window as unknown as { amirTemurChess?: Record<string, (...args: unknown[]) => unknown> }).amirTemurChess;
 }
 
 export default function App() {
@@ -23,7 +23,7 @@ export default function App() {
   useEffect(() => {
     if (initializedRef.current) return;
     initializedRef.current = true;
-    initWizardChess();
+    initAmirTemurChess();
   }, []);
 
   useEffect(() => {
